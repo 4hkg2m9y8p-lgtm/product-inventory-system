@@ -1,0 +1,40 @@
+*.log
+.DS_Store
+Thumbs.db
+
+# Secrets and local settings: NEVER upload
+.env
+.env.*
+!.env.example
+/auth.json
+
+# Local databases (your test data)
+/database/*.sqlite*
+/Product_inventory_management_system
+/product_inventory_management_system
+
+# Installed packages (anyone can re-install them)
+/vendor
+/node_modules
+
+# Built and generated files
+/public/build
+/public/hot
+/public/storage
+/storage/*.key
+/storage/pail
+/resources/js/actions
+/resources/js/routes
+/resources/js/wayfinder
+
+# Editor and test files
+/.idea
+/.vscode
+/.fleet
+/.nova
+/.zed
+/.phpunit.cache
+.phpunit.result.cache
+.phpactor.json
+Homestead.json
+Homestead.yaml

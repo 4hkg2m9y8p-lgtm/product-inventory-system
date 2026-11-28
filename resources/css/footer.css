@@ -1,0 +1,199 @@
+/* ---------- Sticky footer: pushes the footer to the bottom on short pages ---------- */
+.lab-app,
+.school-app {
+    display: flex;
+    flex-direction: column;
+}
+
+.lab-main {
+    width: min(1100px, 100%);
+}
+
+.school-main {
+    width: min(1040px, calc(100% - 24px));
+}
+
+.lab-footer,
+.school-footer {
+    margin-top: auto;
+}
+
+/* =====================================================
+   LAB FOOTER
+   ===================================================== */
+.lab-footer {
+    background: #fff;
+    border-top: 3px solid var(--lab-accent);
+    color: var(--lab-muted);
+    font-size: 0.9rem;
+    box-shadow: 0 -2px 8px rgba(15, 23, 42, 0.05);
+}
+
+.lab-footer-inner {
+    /* max-width: 1100px;
+    margin: 0 auto;
+    padding: 12px 44px 12px;
+    display: grid;
+    grid-template-columns: 1.6fr 1.6fr;
+    gap: 10px;  */
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 16px;
+    font-size: 0.8rem;
+}
+
+.lab-footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--lab-ink);
+}
+
+.lab-footer-brand::before {
+    content: '';
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    background: var(--lab-accent);
+}
+
+.lab-footer-text {
+    max-width: 500px;
+    margin-top: 10px;
+    line-height: 1.6;
+}
+
+.lab-footer-heading {
+    margin-bottom: 12px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--lab-ink);
+}
+
+.lab-footer-links {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.lab-footer-links a {
+    color: var(--lab-muted);
+    text-decoration: none;
+    transition: color 0.15s, padding-left 0.15s;
+}
+
+.lab-footer-links a:hover {
+    padding-left: 4px;
+    color: var(--lab-accent);
+}
+
+.lab-footer-bottom {
+    background: #eef3f7;
+    border-top: 1px solid var(--lab-line);
+}
+
+.lab-footer-bottom-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 16px;
+    font-size: 0.8rem;
+    color: #475569;
+}
+
+/* =====================================================
+   SCHOOL FOOTER
+   ===================================================== */
+.school-footer {
+    background: var(--school-chalkboard);
+    border-top: 6px solid #8b5e3c;
+    color: #e8f3ee;
+    font-size: 0.95rem;
+}
+
+.school-footer-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 28px 24px 20px;
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 32px;
+}
+
+.school-footer-brand {
+    font-family: 'Patrick Hand', cursive;
+    font-size: 1.7rem;
+    color: #fff;
+}
+
+.school-footer-text {
+    max-width: 420px;
+    margin-top: 6px;
+    line-height: 1.6;
+}
+
+.school-footer-heading {
+    margin-bottom: 10px;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 1.3rem;
+    color: var(--school-pencil);
+}
+
+.school-footer-links {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.school-footer-links a {
+    color: #e8f3ee;
+    text-decoration: none;
+}
+
+.school-footer-links a:hover {
+    color: var(--school-pencil);
+    text-decoration: underline wavy;
+    text-underline-offset: 4px;
+}
+
+.school-footer-bottom {
+    background: var(--school-chalkboard-dark);
+}
+
+.school-footer-bottom-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 10px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 16px;
+    font-size: 0.82rem;
+    color: #bcd5cb;
+}
+
+/* =====================================================
+   PHONE SCREENS
+   ===================================================== */
+@media (max-width: 640px) {
+    .lab-footer-inner,
+    .school-footer-inner {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}

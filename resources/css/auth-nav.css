@@ -1,0 +1,53 @@
+/* Push login / user info to the right end of the nav bar */
+.nav-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.nav-user {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-right: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.nav-role {
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.nav-role-admin {
+    background: #fde68a;
+    color: #78350f;
+}
+
+.nav-role-customer {
+    background: #e6f4f1;
+    color: #115e59;
+}
+
+/* Make the Log out button look like a nav link (beats lab.css button style) */
+.lab-app nav button.nav-logout,
+.school-app nav button.nav-logout {
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    background: none;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.9rem;
+}
+
+.lab-app nav button.nav-logout:hover,
+.school-app nav button.nav-logout:hover {
+    background: none;
+    color: #b91c1c;
+}

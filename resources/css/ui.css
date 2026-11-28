@@ -1,0 +1,703 @@
+/* ==========================================================
+   Shared UI pieces (page header, stat cards, toolbar, badges,
+   pagination, product cards). Works with BOTH themes: each
+   theme only sets the --ui-* colours below.
+   ========================================================== */
+
+.lab-app {
+    --ui-accent: #0f766e;
+    --ui-accent-dark: #115e59;
+    --ui-accent-soft: #e6f4f1;
+    --ui-ink: #0b1220;
+    --ui-muted: #475569;
+    --ui-line: #d7e0e8;
+    --ui-surface: #ffffff;
+    --ui-surface-2: #f6f9fb;
+    --ui-radius: 12px;
+}
+
+.school-app {
+    --ui-accent: #2f5d50;
+    --ui-accent-dark: #234639;
+    --ui-accent-soft: #fdf3cf;
+    --ui-ink: #2b2b2b;
+    --ui-muted: #5b5b5b;
+    --ui-line: #e5dcc0;
+    --ui-surface: #fffdf5;
+    --ui-surface-2: #fbf6e6;
+    --ui-radius: 14px;
+}
+
+/* ---------- Sticky, slightly see-through nav ---------- */
+.lab-nav {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(255, 255, 255, 0.92);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border-top: 0;
+    background-image: linear-gradient(90deg, #0f766e, #14b8a6, #0f766e);
+    background-size: 100% 3px;
+    background-repeat: no-repeat;
+    background-color: rgba(255, 255, 255, 0.94);
+}
+
+/* ---------- Page header: title + subtitle + action buttons ---------- */
+.ui-page-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin-bottom: 20px;
+}
+
+.ui-page-head p {
+    margin-top: 6px;
+    color: var(--ui-muted);
+    font-size: 0.95rem;
+}
+
+.ui-eyebrow {
+    margin-bottom: 6px;
+    color: var(--ui-accent);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+/* ---------- Generic card / panel ---------- */
+.ui-card {
+    background: var(--ui-surface);
+    border: 1px solid var(--ui-line);
+    border-radius: var(--ui-radius);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 6px 18px rgba(15, 23, 42, 0.05);
+}
+
+.ui-card-pad {
+    padding: 20px;
+}
+
+.ui-card-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    font-weight: 700;
+}
+
+/* Collapsible form panel (<details>) */
+.ui-panel > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    cursor: pointer;
+    font-weight: 700;
+    list-style: none;
+}
+
+.ui-panel > summary::-webkit-details-marker {
+    display: none;
+}
+
+.ui-panel > summary::after {
+    content: '+';
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    background: var(--ui-accent-soft);
+    color: var(--ui-accent);
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+.ui-panel[open] > summary::after {
+    content: '−';
+}
+
+.ui-panel[open] > summary {
+    border-bottom: 1px solid var(--ui-line);
+}
+
+.ui-panel-body {
+    padding: 20px;
+}
+
+/* ---------- Stat cards (summary page) ---------- */
+.ui-stats {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+
+.ui-stat {
+    position: relative;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 18px;
+    overflow: hidden;
+    background: var(--ui-surface);
+    border: 1px solid var(--ui-line);
+    border-radius: var(--ui-radius);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.ui-stat:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+}
+
+.ui-stat::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    background: var(--tone, var(--ui-accent));
+}
+
+.ui-stat-icon {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--tone-soft, var(--ui-accent-soft));
+    color: var(--tone, var(--ui-accent));
+}
+
+.ui-stat-label {
+    color: var(--ui-muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.ui-stat-value {
+    margin-top: 2px;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ui-ink);
+}
+
+.ui-stat-note {
+    margin-top: 2px;
+    color: var(--ui-muted);
+    font-size: 0.75rem;
+}
+
+.tone-teal { --tone: #0f766e; --tone-soft: #e6f4f1; }
+.tone-blue { --tone: #2563eb; --tone-soft: #e0ecff; }
+.tone-violet { --tone: #7c3aed; --tone-soft: #efe7ff; }
+.tone-amber { --tone: #d97706; --tone-soft: #fef3c7; }
+.tone-red { --tone: #dc2626; --tone-soft: #fee2e2; }
+.tone-slate { --tone: #475569; --tone-soft: #e2e8f0; }
+.tone-green { --tone: #16a34a; --tone-soft: #dcfce7; }
+
+/* ---------- Alert strip ---------- */
+.ui-alert {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    background: #fef2f2;
+    color: #991b1b;
+    font-size: 0.9rem;
+}
+
+.ui-alert.warn {
+    border-color: #fde68a;
+    background: #fffbeb;
+    color: #92400e;
+}
+
+/* ---------- Toolbar: search + filters ---------- */
+.ui-toolbar {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: minmax(220px, 2fr) repeat(4, minmax(130px, 1fr)) auto;
+    align-items: end;
+    padding: 14px;
+    margin-bottom: 14px;
+}
+
+@media (max-width: 900px) {
+    .ui-toolbar {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.ui-search {
+    position: relative;
+}
+
+.ui-search svg {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    pointer-events: none;
+}
+
+.lab-app .ui-search input,
+.school-app .ui-search input {
+    width: 100%;
+    padding-left: 36px;
+}
+
+.ui-result-note {
+    margin: -4px 0 12px;
+    color: var(--ui-muted);
+    font-size: 0.85rem;
+}
+
+/* ---------- Table wrapper: scrolls sideways on small screens, header sticks ---------- */
+.ui-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--ui-line);
+    border-radius: var(--ui-radius);
+    background: var(--ui-surface);
+}
+
+.ui-table-wrap table {
+    width: 100%;
+    min-width: 860px;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+.ui-table-wrap thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    white-space: nowrap;
+}
+
+.ui-sort {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    color: inherit !important;
+    font: inherit !important;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    cursor: pointer;
+}
+
+.ui-sort:hover,
+.ui-sort.active {
+    color: var(--ui-accent) !important;
+}
+
+.ui-cell-main {
+    font-weight: 600;
+    color: var(--ui-ink);
+}
+
+.ui-cell-sub {
+    margin-top: 2px;
+    color: var(--ui-muted);
+    font-size: 0.75rem;
+}
+
+.ui-muted {
+    color: #94a3b8;
+}
+
+.ui-deleted {
+    color: #9a3412;
+    font-size: 0.8rem;
+    font-style: italic;
+}
+
+/* ---------- Badges ---------- */
+.ui-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.ui-badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: currentColor;
+}
+
+.ui-badge.in { background: #dcfce7; color: #166534; }
+.ui-badge.low { background: #fef3c7; color: #92400e; }
+.ui-badge.out { background: #fee2e2; color: #991b1b; }
+.ui-badge.expiring { background: #ffedd5; color: #9a3412; }
+.ui-badge.expired { background: #fecaca; color: #7f1d1d; }
+.ui-badge.neutral { background: #e2e8f0; color: #334155; }
+.ui-badge.neutral::before { display: none; }
+
+/* ---------- Row action buttons (icon buttons) ---------- */
+.ui-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.lab-app td button.ui-icon-btn,
+.school-app td button.ui-icon-btn,
+.ui-icon-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid var(--ui-line);
+    border-radius: 8px;
+    background: var(--ui-surface);
+    color: var(--ui-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+}
+
+.ui-icon-btn:hover {
+    border-color: var(--ui-accent);
+    color: var(--ui-accent);
+    text-decoration: none !important;
+}
+
+.ui-icon-btn.danger:hover {
+    border-color: #dc2626;
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+/* ---------- Pagination ---------- */
+.ui-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 14px;
+    color: var(--ui-muted);
+    font-size: 0.85rem;
+}
+
+.ui-pages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.ui-page {
+    display: grid;
+    place-items: center;
+    min-width: 34px;
+    height: 34px;
+    padding: 0 10px;
+    border: 1px solid var(--ui-line);
+    border-radius: 8px;
+    background: var(--ui-surface);
+    color: var(--ui-ink);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.ui-page:hover {
+    border-color: var(--ui-accent);
+    color: var(--ui-accent);
+}
+
+.ui-page.active {
+    border-color: var(--ui-accent);
+    background: var(--ui-accent);
+    color: #fff;
+}
+
+.ui-page.disabled {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+/* ---------- Chips (category filter on customer pages) ---------- */
+.ui-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.ui-chip {
+    padding: 6px 14px;
+    border: 1px solid var(--ui-line);
+    border-radius: 999px;
+    background: var(--ui-surface);
+    color: var(--ui-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.15s;
+}
+
+.ui-chip:hover {
+    border-color: var(--ui-accent);
+    color: var(--ui-accent);
+}
+
+.ui-chip.active {
+    border-color: var(--ui-accent);
+    background: var(--ui-accent);
+    color: #fff;
+}
+
+/* ---------- Product cards (customer grid) ---------- */
+.ui-grid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    margin-top: 20px;
+}
+
+.ui-product {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--ui-surface);
+    border: 1px solid var(--ui-line);
+    border-radius: var(--ui-radius);
+    transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+
+.ui-product:hover {
+    transform: translateY(-3px);
+    border-color: var(--ui-accent);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
+}
+
+.ui-product-top {
+    display: grid;
+    place-items: center;
+    height: 92px;
+    background: linear-gradient(135deg, var(--ui-accent-soft), var(--ui-surface-2));
+    color: var(--ui-accent);
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+}
+
+.ui-product-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 16px 16px;
+}
+
+.ui-product-name {
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--ui-ink);
+}
+
+.ui-product-desc {
+    display: -webkit-box;
+    overflow: hidden;
+    color: var(--ui-muted);
+    font-size: 0.82rem;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.ui-product-foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 10px;
+}
+
+.ui-price {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--ui-ink);
+}
+
+.ui-price small {
+    color: var(--ui-muted);
+    font-family: inherit;
+    font-size: 0.72rem;
+    font-weight: 500;
+}
+
+.ui-tag {
+    width: fit-content;
+    color: var(--ui-accent);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.ui-tag:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Home: feature tiles ---------- */
+.ui-hero {
+    padding: 28px;
+    margin-bottom: 20px;
+    border-radius: var(--ui-radius);
+    background: linear-gradient(135deg, var(--ui-accent) 0%, var(--ui-accent-dark) 100%);
+    color: #fff;
+}
+
+.lab-app .ui-hero h1,
+.school-app .ui-hero h1 {
+    padding-left: 0;
+    border-left: 0;
+    color: #fff;
+}
+
+.ui-hero p {
+    max-width: 620px;
+    margin-top: 8px;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.ui-tiles {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+.ui-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    background: var(--ui-surface);
+    border: 1px solid var(--ui-line);
+    border-radius: var(--ui-radius);
+    color: var(--ui-ink);
+    text-decoration: none;
+    transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+
+.ui-tile:hover {
+    transform: translateY(-3px);
+    border-color: var(--ui-accent);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
+}
+
+.ui-tile-title {
+    font-weight: 700;
+}
+
+.ui-tile-text {
+    color: var(--ui-muted);
+    font-size: 0.88rem;
+}
+
+.ui-tile-go {
+    margin-top: auto;
+    color: var(--ui-accent);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+/* ---------- Empty state ---------- */
+.ui-empty {
+    padding: 40px 20px;
+    color: var(--ui-muted);
+    text-align: center;
+}
+
+.ui-empty svg {
+    margin: 0 auto 10px;
+    color: #cbd5e1;
+}
+
+/* ---------- Form grid ---------- */
+.ui-form-grid {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+.ui-span-all {
+    grid-column: 1 / -1;
+}
+
+.lab-app textarea,
+.school-app textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #94a3b8;
+    border-radius: 8px;
+    background: #fff;
+    font: inherit;
+    font-size: 0.92rem;
+}
+
+.lab-app textarea:focus {
+    outline: none;
+    border-color: var(--ui-accent);
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.2);
+}
+
+.ui-error {
+    margin-top: 4px;
+    color: #dc2626;
+    font-size: 0.8rem;
+}
+
+.ui-hint {
+    margin-top: 4px;
+    color: var(--ui-muted);
+    font-size: 0.75rem;
+}
+
+.ui-form-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+/* Auth pages: centred card */
+.ui-auth {
+    max-width: 420px;
+    margin: 12px auto;
+}
+
+/* lab.css makes column 2 monospace (it was always the SKU). Now only
+   cells marked .ui-mono get the code font, whatever column they are in. */
+.lab-app .ui-table-wrap td:nth-child(2) {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+}
+
+.lab-app .ui-table-wrap td.ui-mono,
+.ui-mono {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 0.82rem;
+}

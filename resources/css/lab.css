@@ -1,0 +1,294 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+    --lab-accent: #0f766e;
+    --lab-accent-dark: #115e59;
+    --lab-accent-soft: #e6f4f1;
+    --lab-ink: #0b1220;
+    --lab-muted: #475569;
+    --lab-line: #cfd9e3;
+    --lab-bg: #f4f7fa;
+}
+
+/* ---------- Page background ---------- */
+.lab-app {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    font-family: 'Inter', system-ui, sans-serif;
+    color: var(--lab-ink);
+    background-color: var(--lab-bg);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* The picture sits BEHIND all content (z-index: -1), so it never covers text.
+   opacity = how strong it is (0.08 faint ... 0.3 strong)
+   size    = how big it is (the 600px part) */
+.lab-app::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: url('./Western_Univeristy_logo.png') center / min(70vw, 600px) auto no-repeat;
+    opacity: 0.16;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* ---------- Navigation bar ---------- */
+.lab-nav {
+    background: #fff;
+    border-top: 3px solid var(--lab-accent);
+    border-bottom: 1px solid var(--lab-line);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+.lab-nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+}
+
+.lab-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-right: 24px;
+    padding: 14px 0;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+}
+
+.lab-brand::before {
+    content: '';
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    background: var(--lab-accent);
+}
+
+.lab-nav-link {
+    padding: 16px 14px 14px;
+    color: var(--lab-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+}
+
+.lab-nav-link:hover {
+    color: var(--lab-ink);
+}
+
+.lab-nav-link.active {
+    color: var(--lab-accent);
+    border-bottom-color: var(--lab-accent);
+    font-weight: 600;
+}
+
+/* ---------- Main area: a nearly solid sheet so text is always easy to read ---------- */
+.lab-main {
+    max-width: 1100px;
+    margin: 24px auto;
+    padding: 32px 24px 56px;
+    background: rgba(255, 255, 255, 0.93);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--lab-line);
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
+}
+
+/* Darker small gray text so it stays readable */
+.lab-app .text-gray-600,
+.lab-app .text-gray-500 {
+    color: #334155;
+}
+
+/* ---------- Headings ---------- */
+.lab-app h1 {
+    padding-left: 14px;
+    border-left: 4px solid var(--lab-accent);
+    font-size: 1.8rem;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--lab-ink);
+}
+
+.lab-app h2 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--lab-ink);
+}
+
+/* ---------- Cards (forms, summary cards, tables, home links) ---------- */
+.lab-app .shadow-sm {
+    border-width: 1px;
+    border-style: solid;
+    border-radius: 10px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.06);
+}
+
+.lab-app .shadow-sm.bg-white {
+    background-color: #ffffff;
+}
+
+/* Amber and red summary cards keep their own border color */
+.lab-app .shadow-sm:not(:where(.border-amber-300, .border-red-300)) {
+    border-color: var(--lab-line);
+}
+
+.lab-app a.shadow-sm {
+    transition: transform 0.15s, border-color 0.15s;
+}
+
+.lab-app a.shadow-sm:hover {
+    transform: translateY(-2px);
+    border-color: var(--lab-accent);
+}
+
+.lab-app a.shadow-sm:hover h2 {
+    color: var(--lab-accent);
+}
+
+/* Big numbers on the summary cards */
+.lab-app p.text-2xl {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+/* ---------- Tables ---------- */
+.lab-app table {
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+    font-size: 0.92rem;
+}
+
+.lab-app th {
+    padding: 12px 14px;
+    background: #e8eef4;
+    border-bottom: 1px solid var(--lab-line);
+    color: #334155;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.lab-app td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #e3e9ef;
+    font-variant-numeric: tabular-nums;
+}
+
+.lab-app tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.lab-app tbody tr:hover {
+    background: #eef7f5;
+}
+
+/* The second column (the SKU) in monospace */
+.lab-app td:nth-child(2) {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    color: #1e293b;
+}
+
+/* Status badges */
+.lab-app td span.rounded {
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+/* Edit / Delete text buttons */
+.lab-app td button {
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.lab-app td button:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Form fields ---------- */
+.lab-app label {
+    display: block;
+    margin-bottom: 4px;
+    color: #334155;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.lab-app input,
+.lab-app select {
+    padding: 9px 12px;
+    border: 1px solid #94a3b8;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--lab-ink);
+    font: inherit;
+    font-size: 0.92rem;
+}
+
+.lab-app input::placeholder {
+    color: #64748b;
+}
+
+.lab-app input:focus,
+.lab-app select:focus {
+    outline: none;
+    border-color: var(--lab-accent);
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.2);
+}
+
+/* ---------- Buttons ---------- */
+.lab-app button[type='submit'] {
+    padding: 9px 18px;
+    border: 1px solid var(--lab-accent-dark);
+    border-radius: 8px;
+    background: var(--lab-accent);
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.lab-app button[type='submit']:hover {
+    background: var(--lab-accent-dark);
+}
+
+.lab-app button[type='submit']:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.lab-app button[type='button'] {
+    padding: 9px 18px;
+    border: 1px solid #94a3b8;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--lab-ink);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.lab-app button[type='button']:hover {
+    background: #f1f5f9;
+}
